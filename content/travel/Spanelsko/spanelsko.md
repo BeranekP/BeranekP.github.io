@@ -127,7 +127,7 @@ Barcelona, Terminál 2
 - 1.4.2027, Smartwings
 ```mermaid
 flowchart LR
-    BCN["BCN<br/>14:55"] e1@-->|QS1058| PRG["PRG<br/>17:25"]
+    BCN["BCN<br/>14:55"] e1@-->|QS1059| PRG["PRG<br/>17:25"]
 
     e1@{ animation: fast }
 ```
