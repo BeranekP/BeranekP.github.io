@@ -31,9 +31,7 @@ flowchart LR
 
     e1@{ animation: fast }
 ```
-- zavazadla: 
-  - 1 checkované zavazadlo: 23 kg, D+Š+V < 158 cm
-  - 1 kabinové zavazadlo: 8 kg, D+Š+V < 118 cm
+
 
 ---
 #### 24.-25.3.2027 - Ubytování {#acc1}
