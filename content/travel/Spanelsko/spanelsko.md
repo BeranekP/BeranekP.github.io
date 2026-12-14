@@ -112,13 +112,13 @@ flowchart LR
 - pak modrou linkou metra na stanici Diagonal (5 stanic)
 - teplota 12°C / 1°C
 
-#### 31.3-1.4.2027 - Ubytování {#acc6}
+#### 31.3-1.4.2027 - Ubytování {#acc6} - 8 lůžkový pokoj
 **TCH Barcelona Gràcia**
 *Carrer de Corsega 302, 08008 Barcelona, Spain*, [mapa](https://maps.app.goo.gl/9gQU7fQL9NqQJJay9)
 {{< /boxify >}}
 
 {{< boxify done >}}
-### 24.3.2027 - Barcelona → Praha
+### 1.4.2027 - Barcelona → Praha
 #### Let {#flight2}
 Barcelona, Terminál 2
 
