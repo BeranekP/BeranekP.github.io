@@ -6,14 +6,21 @@
     <description>Recent content on TototJatoTrava</description>
     <generator>Hugo</generator>
     <language>en</language>
-    <lastBuildDate>Fri, 31 Jul 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 14 Dec 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="http://localhost:1313/index.xml" rel="self" type="application/rss+xml" />
     <item>
-      <title>Uzbekistán</title>
+      <title>Španělsko 24.3.-1.4.2027</title>
+      <link>http://localhost:1313/travel/spanelsko/spanelsko/</link>
+      <pubDate>Mon, 14 Dec 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/travel/spanelsko/spanelsko/</guid>
+      <description>Trip to Spain 2027</description>
+    </item>
+    <item>
+      <title>Uzbekistán 23.9.-7.10.2026</title>
       <link>http://localhost:1313/travel/uzbekistan/uzbekistan/</link>
-      <pubDate>Fri, 31 Jul 2026 00:00:00 +0000</pubDate>
+      <pubDate>Thu, 08 Oct 2026 00:00:00 +0000</pubDate>
       <guid>http://localhost:1313/travel/uzbekistan/uzbekistan/</guid>
-      <description>Planning of the trip to Uzbekistan 2026</description>
+      <description>Trip to Uzbekistan 2026</description>
     </item>
     <item>
       <title>Quality check of recycling container data in OpenStreetMap</title>

@@ -17,6 +17,9 @@ disqusShortname = "TototJatoTrava"
 [markup.highlight]
 style = "github-dark"
 
+[markup.goldmark.renderer]
+  unsafe = true
+
 [params]
   author = "TototJatoTrava"
   info = " "
