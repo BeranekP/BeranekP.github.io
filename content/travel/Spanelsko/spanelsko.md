@@ -16,7 +16,7 @@ relative = false
 ## Itinerář
 [Přehledná mapa >](http://u.osmfr.org/m/1487443/)
 
-{{< iframe src="http://u.osmfr.org/m/1487443/" height="600" >}}
+{{< iframe src="https://umap.openstreetmap.fr/cs-cz/map/spanelsko-2027_1487443" height="600" >}}
 
 
 {{< boxify done >}}
