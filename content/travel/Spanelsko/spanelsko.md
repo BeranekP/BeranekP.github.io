@@ -23,6 +23,7 @@ relative = false
 ### 24.3.2027 - Praha → Barcelona → Camallera
 #### Let {#flight1}
 Praha, Terminál 2
+- zavazadlo: max. 55x40x23 cm a hmotnost do 8 kg
 
 - 24.3.2027, Smartwings
 ```mermaid
@@ -42,6 +43,8 @@ flowchart LR
 
 {{< boxify done >}}
 ### 25.3.2027 - Camallera → Banyoles
+- teplota 16°C / 6°C
+
 {{< gpx "/gpx/SpainE1.gpx" >}}
 
 #### 25.-26.3.2027 - Ubytování {#acc1}
@@ -52,6 +55,8 @@ flowchart LR
 
 {{< boxify done >}}
 ### 26.3.2027 - Banyoles → Maià de Montcal
+- teplota 16°C / 5°C
+
 {{< gpx "/gpx/SpainE2.gpx" >}}
 
 #### 26.-27.3.2027 - Ubytování {#acc2}
@@ -62,6 +67,7 @@ flowchart LR
 
 {{< boxify done >}}
 ### 27.3.2027 - Maià de Montcal -> Oix
+- teplota 15°C / 5°C
 {{< gpx "/gpx/SpainE3.gpx" >}}
 
 #### 27.-28.3.2027 - Ubytování {#acc3}
@@ -72,6 +78,8 @@ flowchart LR
 
 {{< boxify done >}}
 ### 28.3.2027 - Oix -> Sant Pau de Segúries
+- teplota 14°C / 3°C
+
 {{< gpx "/gpx/SpainE4.gpx" >}}
 
 #### 28.-29.3.2027 - Ubytování {#acc4}
@@ -81,9 +89,47 @@ flowchart LR
 
 {{< boxify done >}}
 ### 29.3.2027 - Sant Pau de Segúries -> Ripoll
+- teplota 11°C / 1°C
 {{< gpx "/gpx/SpainE5.gpx" >}}
 
-#### 29.-30.3.2027 - Ubytování {#acc4}
+#### 29.-31.3.2027 - Ubytování {#acc5}
 **El Jardí de Can Prat**
 *16 Carretera de Barcelona Pis 1, 17500 Ripoll, Španělsko*, [mapa](https://maps.app.goo.gl/2fRMzkyABSBo3CHFA)
+{{< /boxify >}}
+
+
+	
+{{< boxify done >}}
+### 30.3.2027 - Ripoll a 7 vodopádů
+- přesun vlakem do Campdevànol
+- teplota 12°C / 1°C
+{{< gpx "/gpx/SpainE6.gpx" >}}
+{{< /boxify >}}
+
+{{< boxify done >}}
+### 31.3.2027 - Ripoll -> Barcelona (La Sagrera)
+- přesun cca 2h autobusem za cca 17 Eur
+- pak modrou linkou metra na stanici Diagonal (5 stanic)
+- teplota 12°C / 1°C
+
+#### 31.3-1.4.2027 - Ubytování {#acc6}
+**TCH Barcelona Gràcia**
+- 8 lůžkový pokoj
+*Carrer de Corsega 302, 08008 Barcelona, Spain*, [mapa](https://maps.app.goo.gl/9gQU7fQL9NqQJJay9)
+{{< /boxify >}}
+
+{{< boxify done >}}
+### 24.3.2027 - Barcelona → Praha
+#### Let {#flight2}
+Barcelona, Terminál 2
+
+- 1.4.2027, Smartwings
+```mermaid
+flowchart LR
+    BCN["BCN<br/>14:55"] e1@-->|QS1058| PRG["PRG<br/>17:25"]
+
+    e1@{ animation: fast }
+```
+
+
 {{< /boxify >}}
