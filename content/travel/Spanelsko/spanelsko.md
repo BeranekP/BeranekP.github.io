@@ -114,7 +114,7 @@ flowchart LR
 - pak modrou linkou metra na stanici Diagonal (5 stanic)
 - teplota v Barceloně 17°C / 9°C
 
-#### 31.3-1.4.2027 - Ubytování {#acc6} - 8 lůžkový pokoj
+#### 31.3-1.4.2027 - Ubytování - 8 lůžkový pokoj {#acc6}
 **TCH Barcelona Gràcia**
 *Carrer de Corsega 302, 08008 Barcelona, Spain*, [mapa](https://maps.app.goo.gl/9gQU7fQL9NqQJJay9)
 {{< /boxify >}}
