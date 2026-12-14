@@ -39,7 +39,7 @@ flowchart LR
 ---
 #### 24.-25.3.2027 - Ubytování {#acc1}
 **Hostal Avi Pep**
-*Av. de Saus, 6, 17467 Saus, Španělsko*, [mapa](https://maps.app.goo.gl/KWJB6doQuCv95nrV6)
+*Avinguda de Saus, 15, 02211 Camallera, Girona, Španělsko*, [mapa](https://maps.app.goo.gl/KWJB6doQuCv95nrV6)
 
 {{< /boxify >}}
 
