@@ -32,7 +32,9 @@ flowchart LR
 
     e1@{ animation: fast }
 ```
-
+- přesun vlakem nebo metrem na Barcelona Sants
+- dále vlak R11 do stanice Camallera, 11,2 €, cca 2 h
+  - odjezd ideálně v 15:16 nebo 17:16 (v závislosti na příletu)
 
 ---
 #### 24.-25.3.2027 - Ubytování {#acc1}
