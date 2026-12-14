@@ -27,7 +27,7 @@ Praha, Terminál 2
 - 24.3.2027, Smartwings
 ```mermaid
 flowchart LR
-    PRG["PRG<br/>11:35"] e1@-->|QS1058| BCN["TAS<br/>14:10"]
+    PRG["PRG<br/>11:35"] e1@-->|QS1058| BCN["BCN<br/>14:10"]
 
     e1@{ animation: fast }
 ```
