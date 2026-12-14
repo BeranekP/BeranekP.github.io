@@ -112,7 +112,7 @@ flowchart LR
 ### 31.3.2027 - Ripoll -> Barcelona (La Sagrera)
 - přesun cca 2h autobusem za cca 17 Eur
 - pak modrou linkou metra na stanici Diagonal (5 stanic)
-- teplota 12°C / 1°C
+- teplota v Barceloně 17°C / 9°C
 
 #### 31.3-1.4.2027 - Ubytování {#acc6} - 8 lůžkový pokoj
 **TCH Barcelona Gràcia**
