@@ -1,4 +1,5 @@
 {{ $rawPath := .Get 0 }}
+{{ $fixedSpan := .Get 1 | default 600 }}
 {{ $gpxUrl := $rawPath }}
 
 {{ with .Page.Resources.GetMatch $rawPath }}
@@ -11,100 +12,133 @@
   {{ .Page.Scratch.Set "gpx_profile_styles" true }}
   <style>
     .gpx-profile-card {
-      margin: 1.75rem 0;
-      border: 1px solid #1e293b;
-      border-radius: 16px;
-      background: #0f172a;
-      box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.45), 0 1px 3px rgba(0, 0, 0, 0.3);
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      margin: 1.5rem 0;
+      border: 1px solid var(--border, #333333);
+      border-radius: var(--radius, 8px);
+      background: var(--theme, #1d1e20);
+      font-family: inherit;
       overflow: hidden;
     }
     .gpx-stats-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(115px, 1fr));
       gap: 1rem;
-      padding: 1.15rem 1.5rem;
-      background: #131c31;
-      border-bottom: 1px solid #1e293b;
+      padding: 1rem 1.25rem;
+      background: var(--code-bg, #26272b);
+      border-bottom: 1px solid var(--border, #333333);
     }
     .gpx-stat-item {
       display: flex;
       flex-direction: column;
-      gap: 0.2rem;
+      gap: 0.15rem;
     }
     .gpx-stat-label {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.05em;
-      color: #94a3b8;
+      color: var(--secondary, #9b9c9d);
     }
     .gpx-stat-value {
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       font-weight: 700;
-      color: #f8fafc;
+      color: var(--primary, #dadadb);
       font-variant-numeric: tabular-nums;
     }
     .gpx-chart-container {
       position: relative;
-      padding: 1.25rem 1.5rem 0.75rem 1.5rem;
-      background: linear-gradient(180deg, #0f172a 0%, #0b1120 100%);
+      padding: 1.15rem 1.25rem 0.75rem 1.25rem;
+      background: var(--theme, #1d1e20);
+    }
+    .gpx-svg-wrap {
+      position: relative;
+      width: 100%;
+      height: 185px;
     }
     .gpx-svg {
       width: 100%;
-      height: 185px;
+      height: 100%;
       display: block;
       cursor: crosshair;
-      overflow: visible;
+      touch-action: none;
+    }
+    .gpx-y-labels {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    .gpx-y-label {
+      position: absolute;
+      left: 4px;
+      transform: translateY(-100%);
+      font-size: 0.68rem;
+      color: var(--secondary, #9b9c9d);
+      font-variant-numeric: tabular-nums;
+    }
+    .gpx-cursor-dot {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background: #fb7185;
+      border: 2px solid var(--theme, #1d1e20);
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      display: none;
     }
     .gpx-axis-labels {
       display: flex;
       justify-content: space-between;
       margin-top: 0.45rem;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 500;
-      color: #64748b;
+      color: var(--secondary, #9b9c9d);
       font-variant-numeric: tabular-nums;
     }
     .gpx-footer {
       display: flex;
-      justify-content: flex-end;
+      justify-content: space-between;
       align-items: center;
-      padding: 0.75rem 1.5rem;
-      background: #131c31;
-      border-top: 1px solid #1e293b;
+      padding: 0.7rem 1.25rem;
+      background: var(--code-bg, #26272b);
+      border-top: 1px solid var(--border, #333333);
+    }
+    .gpx-scale-hint {
+      font-size: 0.72rem;
+      color: var(--secondary, #9b9c9d);
+      font-variant-numeric: tabular-nums;
     }
     .gpx-download-btn {
       display: inline-flex;
       align-items: center;
       gap: 0.4rem;
-      padding: 0.4rem 0.85rem;
-      background: #1e293b;
-      border: 1px solid #334155;
-      border-radius: 8px;
-      color: #f8fafc !important;
-      font-size: 0.8rem;
+      padding: 0.38rem 0.8rem;
+      background: var(--tertiary, #414244);
+      border: 1px solid var(--border, #333333);
+      border-radius: var(--radius, 8px);
+      color: var(--primary, #dadadb) !important;
+      font-size: 0.78rem;
       font-weight: 600;
       text-decoration: none !important;
+      box-shadow: none !important;
       transition: background 0.15s ease, border-color 0.15s ease;
     }
     .gpx-download-btn:hover {
-      background: #334155;
+      background: var(--border, #333333);
       border-color: #fb7185;
     }
     .gpx-tooltip {
       position: absolute;
-      top: 12px;
+      top: 10px;
       pointer-events: none;
-      background: rgba(30, 41, 59, 0.92);
-      backdrop-filter: blur(6px);
-      border: 1px solid #334155;
-      color: #f8fafc;
-      padding: 6px 11px;
-      border-radius: 8px;
-      font-size: 0.78rem;
+      background: var(--entry, #2e2e33);
+      border: 1px solid var(--border, #333333);
+      color: var(--primary, #dadadb);
+      padding: 5px 10px;
+      border-radius: var(--radius, 8px);
+      font-size: 0.76rem;
       font-weight: 500;
-      box-shadow: 0 8px 16px -4px rgba(0, 0, 0, 0.4);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
       white-space: nowrap;
       opacity: 0;
       transform: translateX(-50%);
@@ -112,23 +146,28 @@
       z-index: 10;
     }
     .gpx-loading {
-      padding: 1.25rem 1.5rem;
-      font-size: 0.9rem;
-      color: #94a3b8;
+      padding: 1rem 1.25rem;
+      font-size: 0.88rem;
+      color: var(--secondary, #9b9c9d);
     }
   </style>
 {{ end }}
 
-<div class="gpx-profile-card" data-gpx-url="{{ $gpxUrl }}">
+<div class="gpx-profile-card" data-gpx-url="{{ $gpxUrl }}" data-ele-span="{{ $fixedSpan }}">
   <div class="gpx-stats-grid">
     <div class="gpx-loading">Načítám výškový profil...</div>
   </div>
   <div class="gpx-chart-container" style="display: none;">
-    <svg class="gpx-svg" viewBox="0 0 800 180" preserveAspectRatio="none"></svg>
+    <div class="gpx-svg-wrap">
+      <svg class="gpx-svg" viewBox="0 0 800 180" preserveAspectRatio="none"></svg>
+      <div class="gpx-y-labels"></div>
+      <div class="gpx-cursor-dot"></div>
+    </div>
     <div class="gpx-axis-labels"></div>
     <div class="gpx-tooltip"></div>
   </div>
   <div class="gpx-footer">
+    <span class="gpx-scale-hint"></span>
     <a href="{{ $gpxUrl }}" download class="gpx-download-btn">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
       Stáhnout GPX
@@ -139,6 +178,7 @@
   (function() {
     const card = document.currentScript.parentElement;
     const gpxUrl = card.dataset.gpxUrl;
+    const fixedSpan = parseFloat(card.dataset.eleSpan) || 600;
     const uid = "gpx-" + Math.random().toString(36).slice(2, 9);
 
     function catmullRomSpline(pts, tension = 0.5) {
@@ -166,8 +206,11 @@
       const statsEl = card.querySelector(".gpx-stats-grid");
       const chartWrap = card.querySelector(".gpx-chart-container");
       const svgEl = card.querySelector(".gpx-svg");
+      const yLabelsEl = card.querySelector(".gpx-y-labels");
+      const cursorDot = card.querySelector(".gpx-cursor-dot");
       const axisEl = card.querySelector(".gpx-axis-labels");
       const tipEl = card.querySelector(".gpx-tooltip");
+      const scaleHintEl = card.querySelector(".gpx-scale-hint");
 
       try {
         const res = await fetch(gpxUrl);
@@ -179,7 +222,7 @@
         if (!trkpts.length) throw new Error("GPX soubor neobsahuje žádné body.");
 
         const rawPoints = [];
-        let totalDist = 0, gain = 0, loss = 0;
+        let totalDist = 0;
 
         const toRad = d => d * Math.PI / 180;
         const haversine = (lat1, lon1, lat2, lon2) => {
@@ -189,21 +232,34 @@
           return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
         };
 
-        trkpts.forEach((pt, i) => {
+        trkpts.forEach(pt => {
           const lat = parseFloat(pt.getAttribute("lat"));
           const lon = parseFloat(pt.getAttribute("lon"));
+          if (isNaN(lat) || isNaN(lon)) return;
+
           const eleNode = pt.querySelector("ele");
           const ele = eleNode ? parseFloat(eleNode.textContent) : 0;
 
-          if (i > 0) {
-            totalDist += haversine(rawPoints[i-1].lat, rawPoints[i-1].lon, lat, lon);
-            const diff = ele - rawPoints[i-1].ele;
-            if (diff > 0) gain += diff; else loss += Math.abs(diff);
+          if (rawPoints.length > 0) {
+            const prev = rawPoints[rawPoints.length - 1];
+            totalDist += haversine(prev.lat, prev.lon, lat, lon);
           }
           rawPoints.push({ lat, lon, ele, dist: totalDist });
         });
 
-        // Downsample & smooth elevation noise for clean cubic spline rendering
+        let gain = 0, loss = 0;
+        let lastAnchorEle = rawPoints[0].ele;
+        const threshold = 2.5;
+
+        for (let i = 1; i < rawPoints.length; i++) {
+          const diff = rawPoints[i].ele - lastAnchorEle;
+          if (Math.abs(diff) >= threshold) {
+            if (diff > 0) gain += diff;
+            else loss += Math.abs(diff);
+            lastAnchorEle = rawPoints[i].ele;
+          }
+        }
+
         const targetSamples = Math.min(140, rawPoints.length);
         const sampled = [];
         for (let i = 0; i < targetSamples; i++) {
@@ -224,6 +280,9 @@
         const minEle = Math.min(...eles);
         const maxEle = Math.max(...eles);
 
+        const baseEle = Math.floor(minEle / 50) * 50;
+        const eleRange = Math.max(Math.ceil((maxEle - baseEle) / 50) * 50, fixedSpan);
+
         statsEl.innerHTML = `
           <div class="gpx-stat-item">
             <span class="gpx-stat-label">Vzdálenost</span>
@@ -243,13 +302,13 @@
           </div>
         `;
 
+        scaleHintEl.textContent = `Měřítko osy Y: ${eleRange} m`;
         chartWrap.style.display = "block";
 
         const W = 800, H = 180, padTop = 18, padBottom = 8;
-        const eleRange = (maxEle - minEle) || 1;
         const coords = sampled.map(p => ({
           x: (p.dist / (totalDist || 1)) * W,
-          y: H - padBottom - ((p.ele - minEle) / eleRange) * (H - padTop - padBottom),
+          y: H - padBottom - ((p.ele - baseEle) / eleRange) * (H - padTop - padBottom),
           dist: p.dist,
           ele: p.ele
         }));
@@ -257,68 +316,75 @@
         const linePath = catmullRomSpline(coords, 0.5);
         const areaPath = `${linePath} L ${W},${H} L 0,${H} Z`;
 
-        // Horizontal grid lines & elevation markers
         const gridLevels = [0.25, 0.5, 0.75];
         const gridLines = gridLevels.map(ratio => {
           const y = H - padBottom - ratio * (H - padTop - padBottom);
-          const eleVal = Math.round(minEle + ratio * eleRange);
-          return `
-            <line x1="0" y1="${y.toFixed(1)}" x2="${W}" y2="${y.toFixed(1)}" stroke="#1e293b" stroke-width="1" />
-            <text x="4" y="${(y - 4).toFixed(1)}" fill="#64748b" font-size="10" font-family="system-ui, sans-serif">${eleVal} m</text>
-          `;
+          return `<line x1="0" y1="${y.toFixed(1)}" x2="${W}" y2="${y.toFixed(1)}" stroke="var(--border, #333333)" stroke-width="1" vector-effect="non-scaling-stroke" />`;
+        }).join("");
+
+        yLabelsEl.innerHTML = gridLevels.map(ratio => {
+          const yPct = ((H - padBottom - ratio * (H - padTop - padBottom)) / H) * 100;
+          const eleVal = Math.round(baseEle + ratio * eleRange);
+          return `<span class="gpx-y-label" style="top: calc(${yPct.toFixed(1)}% - 3px);">${eleVal} m</span>`;
         }).join("");
 
         svgEl.innerHTML = `
           <defs>
             <linearGradient id="${uid}-grad" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stop-color="#fb7185" stop-opacity="0.32" />
+              <stop offset="0%" stop-color="#fb7185" stop-opacity="0.3" />
               <stop offset="100%" stop-color="#fb7185" stop-opacity="0.01" />
             </linearGradient>
           </defs>
           ${gridLines}
           <path d="${areaPath}" fill="url(#${uid}-grad)" />
-          <path d="${linePath}" fill="none" stroke="#fb7185" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" />
-          <line class="gpx-cursor" x1="0" y1="0" x2="0" y2="${H}" stroke="#e2e8f0" stroke-width="1.25" stroke-dasharray="3,3" visibility="hidden" />
-          <circle class="gpx-dot" cx="0" cy="0" r="4.5" fill="#fb7185" stroke="#0f172a" stroke-width="2" visibility="hidden" />
+          <path d="${linePath}" fill="none" stroke="#fb7185" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" />
+          <line class="gpx-cursor" x1="0" y1="0" x2="0" y2="${H}" stroke="var(--secondary, #9b9c9d)" stroke-width="1.25" stroke-dasharray="3,3" vector-effect="non-scaling-stroke" visibility="hidden" />
         `;
 
-        // Distance axis ticks (0%, 25%, 50%, 75%, 100%)
         axisEl.innerHTML = [0, 0.25, 0.5, 0.75, 1]
           .map(r => `<span>${(totalDist * r).toFixed(1)} km</span>`)
           .join("");
 
         const cursorLine = svgEl.querySelector(".gpx-cursor");
-        const cursorDot = svgEl.querySelector(".gpx-dot");
 
-        svgEl.addEventListener("mousemove", e => {
+        function updateHover(clientX) {
           const rect = svgEl.getBoundingClientRect();
-          const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+          const ratio = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
           const targetDist = ratio * totalDist;
 
           const pt = coords.reduce((prev, curr) =>
             Math.abs(curr.dist - targetDist) < Math.abs(prev.dist - targetDist) ? curr : prev
           );
 
+          const xPct = (pt.x / W) * 100;
+          const yPct = (pt.y / H) * 100;
+
           cursorLine.setAttribute("x1", pt.x.toFixed(1));
           cursorLine.setAttribute("x2", pt.x.toFixed(1));
           cursorLine.setAttribute("visibility", "visible");
 
-          cursorDot.setAttribute("cx", pt.x.toFixed(1));
-          cursorDot.setAttribute("cy", pt.y.toFixed(1));
-          cursorDot.setAttribute("visibility", "visible");
+          cursorDot.style.display = "block";
+          cursorDot.style.left = `${xPct}%`;
+          cursorDot.style.top = `${yPct}%`;
 
-          const pct = (pt.x / W) * 100;
-          const clampedPct = Math.max(12, Math.min(88, pct));
+          const clampedPct = Math.max(12, Math.min(88, xPct));
           tipEl.style.left = `${clampedPct}%`;
           tipEl.style.opacity = "1";
           tipEl.textContent = `${pt.dist.toFixed(1)} km • ${Math.round(pt.ele)} m n. m.`;
-        });
+        }
 
-        svgEl.addEventListener("mouseleave", () => {
+        function hideHover() {
           cursorLine.setAttribute("visibility", "hidden");
-          cursorDot.setAttribute("visibility", "hidden");
+          cursorDot.style.display = "none";
           tipEl.style.opacity = "0";
-        });
+        }
+
+        svgEl.addEventListener("mousemove", e => updateHover(e.clientX));
+        svgEl.addEventListener("mouseleave", hideHover);
+        svgEl.addEventListener("touchmove", e => {
+          if (e.touches.length) updateHover(e.touches[0].clientX);
+        }, { passive: true });
+        svgEl.addEventListener("touchend", hideHover);
 
       } catch (err) {
         statsEl.innerHTML = `<div class="gpx-loading" style="color:#f87171;"><strong>Chyba GPX:</strong> ${err.message}</div>`;
