@@ -1,6 +1,7 @@
 +++
 title = "Uzbekistán 23.9.-7.10.2026"
 date = 2026-10-08
+favicon = "/favicons/favicon-uzbekistan.ico"
 draft = false
 summary = "Trip to Uzbekistan 2026"
 mermaid = true

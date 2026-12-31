@@ -1,11 +1,12 @@
 +++
 title = "Španělsko 24.3.-1.4.2027"
 date = 2026-12-14
+favicon = "/favicons/favicon-catalonia-spain.ico"
 draft = false
 summary = "Trip to Spain 2027"
 mermaid = true
 defaultContentLanguage = "cs"
-favicon: "/favicons/favicon-catalonia.svg"
+
 
 [cover]
 image = "images/spain.jpg"
