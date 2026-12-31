@@ -18,7 +18,7 @@ relative = false
 ## Itinerář
 [Přehledná mapa >](http://u.osmfr.org/m/1487443/)
 
-{{< iframe src="https://umap.openstreetmap.fr/cs-cz/map/faerske-ostrovy_1490155)" height="600" >}}
+{{< iframe src="https://umap.openstreetmap.fr/cs-cz/map/faerske-ostrovy_1490155" height="600" >}}
 
 
 {{< boxify done >}}
