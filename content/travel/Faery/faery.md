@@ -1,6 +1,6 @@
 +++
 title = "Faerské ostrovy 11.6.-24.6.2027"
-date = 2026-12-31
+date = 2026-12-30
 favicon = "/favicons/favicon-faroe-islands.ico"
 draft = false
 summary = "Trip to Faroe Islands 2027"
