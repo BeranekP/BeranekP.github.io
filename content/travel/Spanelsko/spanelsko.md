@@ -22,7 +22,7 @@ relative = false
 
 
 {{< boxify done >}}
-### 24.3.2027 - Praha → Barcelona → Camallera
+### 24.3.2027 | Praha → Barcelona → Camallera
 #### Let {#flight1}
 Praha, Terminál 2
 - zavazadlo: max. 55x40x23 cm a hmotnost do 8 kg
@@ -46,7 +46,7 @@ flowchart LR
 {{< /boxify >}}
 
 {{< boxify done >}}
-### 25.3.2027 - Camallera → Banyoles
+### 25.3.2027 | Camallera → Banyoles
 - teplota 16°C / 6°C
 
 {{< gpx "/gpx/SpainE1.gpx" >}}
@@ -58,7 +58,7 @@ flowchart LR
 
 
 {{< boxify done >}}
-### 26.3.2027 - Banyoles → Maià de Montcal
+### 26.3.2027 | Banyoles → Maià de Montcal
 - teplota 16°C / 5°C
 
 {{< gpx "/gpx/SpainE2.gpx" >}}
@@ -70,7 +70,7 @@ flowchart LR
 
 
 {{< boxify done >}}
-### 27.3.2027 - Maià de Montcal -> Oix
+### 27.3.2027 | Maià de Montcal → Oix
 - teplota 15°C / 5°C
 {{< gpx "/gpx/SpainE3.gpx" >}}
 
@@ -81,7 +81,7 @@ flowchart LR
 
 
 {{< boxify done >}}
-### 28.3.2027 - Oix -> Sant Pau de Segúries
+### 28.3.2027 | Oix → Sant Pau de Segúries
 - teplota 14°C / 3°C
 
 {{< gpx "/gpx/SpainE4.gpx" >}}
@@ -92,7 +92,7 @@ flowchart LR
 {{< /boxify >}}
 
 {{< boxify done >}}
-### 29.3.2027 - Sant Pau de Segúries -> Ripoll
+### 29.3.2027 | Sant Pau de Segúries → Ripoll
 - teplota 11°C / 1°C
 {{< gpx "/gpx/SpainE5.gpx" >}}
 
@@ -104,14 +104,14 @@ flowchart LR
 
 	
 {{< boxify done >}}
-### 30.3.2027 - Ripoll a 7 vodopádů
+### 30.3.2027 | Ripoll a 7 vodopádů
 - přesun vlakem do Campdevànol
 - teplota 12°C / 1°C
 {{< gpx "/gpx/SpainE6.gpx" >}}
 {{< /boxify >}}
 
 {{< boxify done >}}
-### 31.3.2027 - Ripoll -> Barcelona (La Sagrera)
+### 31.3.2027 | Ripoll → Barcelona (La Sagrera)
 - přesun cca 2 h autobusem za cca 17 Eur ([PDF jízdní řád](/pdf/teisa_jizdni_rad_camprodon_barcelona_cs-v2.pdf))
   - odjezdy z Ripoll v 7:00, 10:00, 16:00, 18:00
   - příjezdy do Barcelony v 8:40, 11:30, 17:30, 19:30
@@ -124,7 +124,7 @@ flowchart LR
 {{< /boxify >}}
 
 {{< boxify done >}}
-### 1.4.2027 - Barcelona → Praha
+### 1.4.2027 | Barcelona → Praha
 #### Let {#flight2}
 Barcelona, Terminál 2
 
