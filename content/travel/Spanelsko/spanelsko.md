@@ -110,7 +110,9 @@ flowchart LR
 
 {{< boxify done >}}
 ### 31.3.2027 - Ripoll -> Barcelona (La Sagrera)
-- přesun cca 2h autobusem za cca 17 Eur
+- přesun cca 2 h autobusem za cca 17 Eur ([PDF jízdní řád](/pdf/teisa_jizdni_rad_camprodon_barcelona_cs-v2.pdf))
+  - odjezdy z Ripoll v 7:00, 10:00, 16:00, 18:00
+  - příjezdy do Barcelony v 8:40, 11:30, 17:30, 19:30
 - pak modrou linkou metra na stanici Diagonal (5 stanic)
 - teplota v Barceloně 17°C / 9°C
 
