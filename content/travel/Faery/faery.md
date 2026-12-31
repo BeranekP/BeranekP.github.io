@@ -39,6 +39,7 @@ flowchart LR
     e1@{ animation: fast }
     e2@{ animation: fast }
 ```
+{{< /boxify >}}
 
 {{< boxify done >}}
 ### 24.6.2027 | Vágar → Kodaň → Praha
