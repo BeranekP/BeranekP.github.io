@@ -5,6 +5,7 @@ draft = false
 summary = "Trip to Spain 2027"
 mermaid = true
 defaultContentLanguage = "cs"
+favicon: "/favicons/favicon-catalonia.svg"
 
 [cover]
 image = "images/spain.jpg"
