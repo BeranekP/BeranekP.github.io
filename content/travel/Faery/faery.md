@@ -58,3 +58,8 @@ flowchart LR
 
 
 {{< /boxify >}}
+
+{{< boxify done >}}
+### Užitečné odkazy
+- orotofoto: <https://kort.foroyakort.fo/ramsar/>
+{{< /boxify >}}
