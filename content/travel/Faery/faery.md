@@ -61,6 +61,6 @@ flowchart LR
 
 {{< boxify done >}}
 ### Užitečné odkazy
-- orotofoto: <https://kort.foroyakort.fo/ramsar/>
+- ortofoto: <https://kort.foroyakort.fo/ramsar/>
 - hiking: <https://visitfaroeislands.com/en/whatson/hiking>
 {{< /boxify >}}
